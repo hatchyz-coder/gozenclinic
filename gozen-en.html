@@ -99,6 +99,14 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
 .mq-sub{font-size:.9rem;color:#595959}
 .mq-consent-text{color:#b3261e;margin:2px 0 0}
 </style>
+<!-- diet-dv-style -->
+<style>
+#gozen-g-dv{border:1px solid #dbdbdb;border-radius:10px;padding:18px 16px 2px;margin:0}
+#gozen-g-dv legend{font-weight:700;font-size:1.05rem;padding:0 8px}
+#gozen-g-dv .apply-field{margin-bottom:16px}
+.dv-guide{margin:0 0 14px;padding-left:1.2em}
+.dv-guide li{margin-bottom:6px}
+</style>
 </head><body><nav class="lang-switcher" aria-label="Language"><a href="index.html">日本語</a><a href="gozen-en.html" class="current" aria-current="true">English</a><a href="gozen-zh.html">簡體中文</a><a href="gozen-tw.html">繁體中文（台灣）</a><a href="gozen-ko.html">한국어</a></nav><div class="clinic-document gozen" id="gozen"><a class="skip" href="#gozen-main">Skip to main content</a>
 <header><div class="wrap bar"><a class="brand" href="#gozen-home"><span class="monogram" aria-hidden="true">G</span><span>GOZEN Online Clinic<small>Treatment Menu</small></span></a>
 
@@ -238,6 +246,46 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
 <p class="apply-error" id="gozen-g-mq-consent-error" hidden>Your consent is required.</p>
 </div>
 </fieldset>
+<!-- diet-dv -->
+<fieldset id="gozen-g-dv" hidden>
+<legend>Delivery Information (Medical Diet)</legend>
+<ul class="dv-guide"><li>Your medication is shipped by refrigerated courier and must be kept refrigerated after delivery.</li><li>We will arrange for the parcel to arrive during your stay. If you are out when it arrives, we will ask the hotel front desk to accept it and keep it refrigerated, so please let the front desk know in advance that a refrigerated parcel is coming.</li><li>Please enter a phone number where we can reach you during your stay in the Phone number field above.</li><li>The clinic will confirm the delivery date with you before shipping. If delivery within your stay is not possible, the clinic will contact you.</li></ul>
+<div class="apply-field">
+<span><span>Delivery destination</span><span class="apply-required">Required</span></span>
+<div class="mq-options"><label><input type="radio" name="配送先種別" value="自宅" checked disabled> Home</label><label><input type="radio" name="配送先種別" value="ホテル" disabled> Hotel</label></div>
+</div>
+<div id="gozen-g-dv-hotel" hidden>
+<div class="apply-field">
+<label for="gozen-g-dv-hotel-name"><span>Hotel name</span><span class="apply-required">Required</span></label>
+<input id="gozen-g-dv-hotel-name" type="text" name="ホテル名" disabled aria-describedby="gozen-g-dv-hotel-name-error">
+<p class="apply-error" id="gozen-g-dv-hotel-name-error" hidden>Please enter the hotel name.</p>
+</div>
+<div class="apply-field">
+<label for="gozen-g-dv-hotel-addr"><span>Hotel address (including postal code)</span><span class="apply-required">Required</span></label>
+<textarea id="gozen-g-dv-hotel-addr" name="ホテル住所" disabled aria-describedby="gozen-g-dv-hotel-addr-error"></textarea>
+<p class="apply-error" id="gozen-g-dv-hotel-addr-error" hidden>Please enter the hotel address.</p>
+</div>
+<div class="apply-field">
+<span><span>Check-in date / Check-out date</span><span class="apply-required">Required</span></span>
+<div class="mq-row">
+<div><label class="mq-sub" for="gozen-g-dv-checkin">Check-in date</label><input id="gozen-g-dv-checkin" type="date" name="チェックイン日" disabled aria-describedby="gozen-g-dv-checkin-error"></div>
+<div><label class="mq-sub" for="gozen-g-dv-checkout">Check-out date</label><input id="gozen-g-dv-checkout" type="date" name="チェックアウト日" disabled aria-describedby="gozen-g-dv-checkout-error"></div>
+</div>
+<p class="apply-error" id="gozen-g-dv-checkin-error" hidden>Please select your check-in date.</p>
+<p class="apply-error" id="gozen-g-dv-checkout-error" hidden>Please select your check-out date.</p>
+<p class="apply-error" id="gozen-g-dv-dates-error" hidden>Please check your stay dates.</p>
+</div>
+<div class="apply-field">
+<label for="gozen-g-dv-resv"><span>Name on the hotel reservation (if different from the applicant)</span><span class="apply-optional">Optional</span></label>
+<input id="gozen-g-dv-resv" type="text" name="宿泊予約名義" disabled>
+</div>
+<div class="apply-field">
+<label class="apply-consent" for="gozen-g-dv-agree"><input id="gozen-g-dv-agree" type="checkbox" name="フロント預け・冷蔵保管の依頼" value="同意する" disabled aria-describedby="gozen-g-dv-agree-error"><span>If I cannot receive the parcel in person, I agree to it being left with the hotel front desk, and I will ask the front desk to keep it refrigerated.<span class="apply-required">Required</span></span></label>
+<p class="apply-error" id="gozen-g-dv-agree-error" hidden>Please confirm the front desk arrangement.</p>
+</div>
+</div>
+</fieldset>
+
 
 <div class="apply-field">
 <label for="gozen-g-apply-message"><span>Your message</span><span class="apply-required">Required</span></label>
@@ -578,6 +626,63 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
   document.addEventListener('submit', function (e) {
     if (e.target !== form || mq.hidden) return;
     if (!validateMq()) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+})();
+</script>
+<!-- diet-dv-script -->
+<script>
+(function () {
+  var form = document.querySelector('.gozen-apply-form');
+  var dv = document.getElementById('gozen-g-dv');
+  if (!form || !dv) return;
+  var menu = form.querySelector('select[name="\u5e0c\u671b\u30e1\u30cb\u30e5\u30fc"]');
+  var hotelBox = document.getElementById('gozen-g-dv-hotel');
+  var allInputs = Array.prototype.slice.call(dv.querySelectorAll('input, textarea'));
+  var hotelInputs = Array.prototype.slice.call(hotelBox.querySelectorAll('input, textarea'));
+  function byId(s) { return document.getElementById('gozen-g-dv-' + s); }
+  function isDiet() { return !!(menu && menu.value === '\u533b\u7642\u30c0\u30a4\u30a8\u30c3\u30c8'); }
+  function isHotel() { var r = dv.querySelector('input[name="\u914d\u9001\u5148\u7a2e\u5225"]:checked'); return !!(r && r.value === '\u30db\u30c6\u30eb'); }
+  function sync() {
+    var diet = isDiet();
+    dv.hidden = !diet;
+    allInputs.forEach(function (el) { el.disabled = !diet; });
+    var hotel = diet && isHotel();
+    hotelBox.hidden = !hotel;
+    hotelInputs.forEach(function (el) { el.disabled = !hotel; });
+    ['hotel-name', 'hotel-addr', 'checkin', 'checkout'].forEach(function (s) {
+      var el = byId(s); if (el) el.required = hotel;
+    });
+    var ag = byId('agree'); if (ag) ag.required = hotel;
+  }
+  function mark(ok, errId) { var e = document.getElementById(errId); if (e) e.hidden = ok; return ok; }
+  function validateDv() {
+    if (dv.hidden || !isHotel()) return true;
+    var firstBad = null;
+    function chk(ok, errId, el) { if (!mark(ok, errId) && !firstBad) firstBad = el; }
+    var hn = byId('hotel-name'), ha = byId('hotel-addr'), ci = byId('checkin'), co = byId('checkout'), ag = byId('agree');
+    chk(!!(hn && String(hn.value || '').trim()), 'gozen-g-dv-hotel-name-error', hn);
+    chk(!!(ha && String(ha.value || '').trim()), 'gozen-g-dv-hotel-addr-error', ha);
+    chk(!!(ci && ci.value), 'gozen-g-dv-checkin-error', ci);
+    chk(!!(co && co.value), 'gozen-g-dv-checkout-error', co);
+    var datesOk = !(ci && co && ci.value && co.value) || co.value > ci.value;
+    chk(datesOk, 'gozen-g-dv-dates-error', co);
+    chk(!!(ag && ag.checked), 'gozen-g-dv-agree-error', ag);
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  }
+  if (menu) {
+    menu.addEventListener('change', sync);
+    document.querySelectorAll('.apply-link[data-menu]').forEach(function (a) {
+      a.addEventListener('click', function () { setTimeout(sync, 0); });
+    });
+  }
+  dv.querySelectorAll('input[name="\u914d\u9001\u5148\u7a2e\u5225"]').forEach(function (r) {
+    r.addEventListener('change', sync);
+  });
+  sync();
+  document.addEventListener('submit', function (e) {
+    if (e.target !== form) return;
+    if (!validateDv()) { e.preventDefault(); e.stopPropagation(); }
   }, true);
 })();
 </script>
