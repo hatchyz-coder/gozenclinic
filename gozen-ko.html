@@ -87,7 +87,19 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
  .clinic-document [data-home],.clinic-document [data-page]:target,.clinic-document [data-page]:has(:target){display:block}
  .clinic-document main:has([data-page]:not([data-home]):target,[data-page]:not([data-home]) :target) [data-home]{display:none}
 }
-.breadcrumb{font-size:.82rem;color:var(--muted);padding:.7rem 0 0}.breadcrumb ol{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}.breadcrumb li+li::before{content:"›";margin-right:.4rem;color:var(--muted)}.breadcrumb a{color:var(--accent)}.breadcrumb [aria-current]{color:var(--ink)}</style><style>body:not(:has(:target)) #gozen{display:flow-root}</style><style>.lang-switcher{position:sticky;top:0;z-index:9999;display:flex;gap:.9em;justify-content:flex-end;align-items:center;padding:.45em 1em;background:#fff;border-bottom:1px solid #ddd;font-size:14px}.lang-switcher a{color:#555;text-decoration:none}.lang-switcher a.current{font-weight:700;color:#111;text-decoration:underline}</style></head><body><nav class="lang-switcher" aria-label="Language"><a href="index.html">日本語</a><a href="gozen-en.html">English</a><a href="gozen-zh.html">簡體中文</a><a href="gozen-tw.html">繁體中文（台灣）</a><a href="gozen-ko.html" class="current" aria-current="true">한국어</a></nav><div class="clinic-document gozen" id="gozen"><a class="skip" href="#gozen-main">본문으로 이동</a>
+.breadcrumb{font-size:.82rem;color:var(--muted);padding:.7rem 0 0}.breadcrumb ol{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}.breadcrumb li+li::before{content:"›";margin-right:.4rem;color:var(--muted)}.breadcrumb a{color:var(--accent)}.breadcrumb [aria-current]{color:var(--ink)}</style><style>body:not(:has(:target)) #gozen{display:flow-root}</style><style>.lang-switcher{position:sticky;top:0;z-index:9999;display:flex;gap:.9em;justify-content:flex-end;align-items:center;padding:.45em 1em;background:#fff;border-bottom:1px solid #ddd;font-size:14px}.lang-switcher a{color:#555;text-decoration:none}.lang-switcher a.current{font-weight:700;color:#111;text-decoration:underline}</style><!-- diet-mq-style -->
+<style>
+#gozen-g-mq{border:1px solid #dbdbdb;border-radius:10px;padding:18px 16px 2px;margin:0}
+#gozen-g-mq legend{font-weight:700;font-size:1.05rem;padding:0 8px}
+#gozen-g-mq .apply-field{margin-bottom:16px}
+.mq-options{display:grid;gap:8px}
+.mq-options label{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.mq-row{display:flex;gap:12px;flex-wrap:wrap}
+.mq-row>div{flex:1;min-width:110px;display:grid;gap:6px}
+.mq-sub{font-size:.9rem;color:#595959}
+.mq-consent-text{color:#b3261e;margin:2px 0 0}
+</style>
+</head><body><nav class="lang-switcher" aria-label="Language"><a href="index.html">日本語</a><a href="gozen-en.html">English</a><a href="gozen-zh.html">簡體中文</a><a href="gozen-tw.html">繁體中文（台灣）</a><a href="gozen-ko.html" class="current" aria-current="true">한국어</a></nav><div class="clinic-document gozen" id="gozen"><a class="skip" href="#gozen-main">본문으로 이동</a>
 <header><div class="wrap bar"><a class="brand" href="#gozen-home"><span class="monogram" aria-hidden="true">G</span><span>GOZEN 온라인 클리닉<small>진료 메뉴</small></span></a>
 
 <nav class="nav is-open" id="gozen-main-navigation" aria-label="主な案内"><a href="#gozen-home">홈</a><a href="#diet-lp">다이어트</a><a href="#aga-lp">AGA·발모</a><a href="#nasal-lp">상청액 비강 투여</a><a href="#gozen-g-apply">신청 양식</a><a href="#gozen-articles">기사·읽을거리</a></nav></div></header>
@@ -149,6 +161,84 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
 </select>
 <p class="apply-error" id="gozen-g-apply-menu-error" hidden>희망 메뉴를 선택해 주세요.</p>
 </div>
+<!-- diet-mq -->
+<fieldset id="gozen-g-mq" hidden>
+<legend>의료 문진표 (의료 다이어트 관련)</legend>
+<div class="apply-field">
+<span><span>성명</span><span class="apply-required">필수</span></span>
+<div class="mq-row">
+<div><label class="mq-sub" for="gozen-g-mq-lastname">성</label><input id="gozen-g-mq-lastname" type="text" name="問診_氏名（姓）" autocomplete="family-name" disabled aria-describedby="gozen-g-mq-name-error"></div>
+<div><label class="mq-sub" for="gozen-g-mq-firstname">이름</label><input id="gozen-g-mq-firstname" type="text" name="問診_氏名（名）" autocomplete="given-name" disabled aria-describedby="gozen-g-mq-name-error"></div>
+</div>
+<p class="apply-error" id="gozen-g-mq-name-error" hidden>성명을 입력해 주세요.</p>
+</div>
+<div class="apply-field">
+<span><span>생년월일 (일/월/년)</span><span class="apply-required">필수</span></span>
+<div class="mq-row">
+<div><label class="mq-sub" for="gozen-g-mq-dob-d">dd</label><select id="gozen-g-mq-dob-d" name="問診_生年月日（日）" disabled aria-describedby="gozen-g-mq-dob-error"><option value="">dd</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></div>
+<div><label class="mq-sub" for="gozen-g-mq-dob-m">mm</label><select id="gozen-g-mq-dob-m" name="問診_生年月日（月）" disabled aria-describedby="gozen-g-mq-dob-error"><option value="">mm</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+<div><label class="mq-sub" for="gozen-g-mq-dob-y">yyyy</label><input id="gozen-g-mq-dob-y" type="text" inputmode="numeric" maxlength="4" placeholder="yyyy" name="問診_生年月日（年）" disabled aria-describedby="gozen-g-mq-dob-error"></div>
+</div>
+<p class="apply-error" id="gozen-g-mq-dob-error" hidden>생년월일을 입력해 주세요.</p>
+</div>
+<div class="apply-field">
+<span><span>성별</span><span class="apply-required">필수</span></span>
+<div class="mq-options"><label><input type="radio" name="問診_性別" value="Male" disabled> 남성</label><label><input type="radio" name="問診_性別" value="Female" disabled> 여성</label><label><input type="radio" name="問診_性別" value="Other" disabled> 기타</label></div>
+<p class="apply-error" id="gozen-g-mq-sex-error" hidden>성별을 선택해 주세요.</p>
+</div>
+<div class="apply-field">
+<label for="gozen-g-mq-height"><span>신장 (cm)</span><span class="apply-required">필수</span></label>
+<input id="gozen-g-mq-height" type="text" inputmode="decimal" name="問診_身長（cm）" disabled aria-describedby="gozen-g-mq-height-error">
+<p class="apply-error" id="gozen-g-mq-height-error" hidden>신장을 입력해 주세요.</p>
+</div>
+<div class="apply-field">
+<label for="gozen-g-mq-weight"><span>체중 (kg)</span><span class="apply-required">필수</span></label>
+<input id="gozen-g-mq-weight" type="text" inputmode="decimal" name="問診_体重（kg）" disabled aria-describedby="gozen-g-mq-weight-error">
+<p class="apply-error" id="gozen-g-mq-weight-error" hidden>체중을 입력해 주세요.</p>
+</div>
+<div class="apply-field">
+<label for="gozen-g-mq-email"><span>이메일 주소</span><span class="apply-required">필수</span></label>
+<input id="gozen-g-mq-email" type="email" name="問診_メールアドレス" autocomplete="email" disabled aria-describedby="gozen-g-mq-email-error">
+<p class="apply-error" id="gozen-g-mq-email-error" hidden>유효한 이메일 주소를 입력해 주세요.</p>
+</div>
+<div class="apply-field">
+<label for="gozen-g-mq-email2"><span>확인용 (다시 입력)</span><span class="apply-required">필수</span></label>
+<input id="gozen-g-mq-email2" type="email" name="問診_メールアドレス（確認）" autocomplete="email" disabled aria-describedby="gozen-g-mq-email2-error">
+<p class="apply-error" id="gozen-g-mq-email2-error" hidden>이메일 주소가 일치하지 않습니다.</p>
+</div>
+<div class="apply-field">
+<span><span>다음 중 해당되는 질환이 있으십니까? (해당 항목을 모두 선택해 주세요)</span><span class="apply-required">필수</span></span>
+<div class="mq-options"><label><input type="checkbox" name="問診_既往歴・治療中の病気" value="Diabetes" disabled> 당뇨병</label><label><input type="checkbox" name="問診_既往歴・治療中の病気" value="Thyroid disease" disabled> 갑상선 질환</label><label><input type="checkbox" name="問診_既往歴・治療中の病気" value="Pancreatitis" disabled> 췌장염</label><label><input type="checkbox" name="問診_既往歴・治療中の病気" value="Eating disorder" disabled> 섭식 장애</label><label><input type="checkbox" name="問診_既往歴・治療中の病気" value="None of the above" disabled> 해당 없음</label></div>
+<p class="apply-error" id="gozen-g-mq-conditions-error" hidden>하나 이상 선택해 주세요.</p>
+</div>
+<div class="apply-field">
+<span><span>본인 또는 가족 중에 갑상선 수질암(MTC)이나 MEN2 병력이 있으십니까?</span><span class="apply-required">필수</span></span>
+<div class="mq-options"><label><input type="radio" name="問診_甲状腺髄様がん・MEN2の本人・家族歴" value="No" disabled> 아니요</label><label><input type="radio" name="問診_甲状腺髄様がん・MEN2の本人・家族歴" value="Yes" disabled> 예</label><label><input type="radio" name="問診_甲状腺髄様がん・MEN2の本人・家族歴" value="Not sure" disabled> 잘 모름</label></div>
+<p class="apply-error" id="gozen-g-mq-mtc-error" hidden>선택해 주세요.</p>
+</div>
+<div class="apply-field">
+<span><span>현재 임신 중이거나 수유 중이십니까?</span><span class="apply-required">필수</span></span>
+<div class="mq-options"><label><input type="radio" name="問診_妊娠・授乳" value="No" disabled> 아니요</label><label><input type="radio" name="問診_妊娠・授乳" value="Yes" disabled> 예</label><label><input type="radio" name="問診_妊娠・授乳" value="Not applicable" disabled> 해당 없음</label></div>
+<p class="apply-error" id="gozen-g-mq-preg-error" hidden>선택해 주세요.</p>
+</div>
+<div class="apply-field">
+<span><span>현재 복용 중인 약이 있으십니까?</span><span class="apply-required">필수</span></span>
+<div class="mq-options"><label><input type="radio" name="問診_服薬の有無" value="No" disabled> 아니요</label><label><input type="radio" name="問診_服薬の有無" value="Yes" disabled> 예 (구체적으로 기재해 주세요)</label></div>
+<p class="apply-error" id="gozen-g-mq-meds-error" hidden>선택해 주세요.</p>
+</div>
+<div class="apply-field">
+<label for="gozen-g-mq-meds-spec"><span>구체적으로 기재해 주세요</span></label>
+<textarea id="gozen-g-mq-meds-spec" name="問診_服薬内容" placeholder="구체적으로 기재해 주세요" disabled aria-describedby="gozen-g-mq-meds-spec-error"></textarea>
+<p class="apply-error" id="gozen-g-mq-meds-spec-error" hidden>복용 중인 약을 구체적으로 기재해 주세요.</p>
+</div>
+<div class="apply-field">
+<span><span>동의</span><span class="apply-required">필수</span></span>
+<div class="mq-options"><label><input type="radio" name="問診_同意" value="同意する" disabled> 동의합니다</label></div>
+<p class="mq-consent-text">위 정보가 정확함을 확인하며, 최종 치료 적합 여부는 자격을 갖춘 의사가 결정함을 이해합니다.</p>
+<p class="apply-error" id="gozen-g-mq-consent-error" hidden>동의가 필요합니다.</p>
+</div>
+</fieldset>
+
 <div class="apply-field">
 <label for="gozen-g-apply-message"><span>상담 내용</span><span class="apply-required">필수</span></label>
 <textarea id="gozen-g-apply-message" name="相談内容" required placeholder="궁금한 점이나 알고 싶은 내용을 적어 주세요." aria-describedby="gozen-g-apply-message-error"></textarea>
@@ -419,4 +509,76 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
     });
   });
 })();
-</script></body></html>
+</script><!-- diet-mq-script -->
+<script>
+(function () {
+  var form = document.querySelector('.gozen-apply-form');
+  var mq = document.getElementById('gozen-g-mq');
+  if (!form || !mq) return;
+  var menu = form.querySelector('select[name="\u5e0c\u671b\u30e1\u30cb\u30e5\u30fc"]');
+  var inputs = Array.prototype.slice.call(mq.querySelectorAll('input, select, textarea'));
+  function byId(s) { return document.getElementById('gozen-g-mq-' + s); }
+  function groupChecked(name) { return !!mq.querySelector('input[name="' + name + '"]:checked'); }
+  function textOk(id) { var el = byId(id); return !!(el && String(el.value || '').trim()); }
+  var firstBad = null;
+  function mark(ok, errId, focusEl) {
+    var e = document.getElementById(errId);
+    if (e) e.hidden = ok;
+    if (!ok && !firstBad) firstBad = focusEl || null;
+    return ok;
+  }
+  function validateMq() {
+    firstBad = null;
+    mark(textOk('lastname') && textOk('firstname'), 'gozen-g-mq-name-error', byId('lastname'));
+    mark(textOk('dob-d') && textOk('dob-m') && textOk('dob-y'), 'gozen-g-mq-dob-error', byId('dob-d'));
+    mark(groupChecked('\u554f\u8a3a_\u6027\u5225'), 'gozen-g-mq-sex-error', mq.querySelector('input[name="\u554f\u8a3a_\u6027\u5225"]'));
+    mark(textOk('height'), 'gozen-g-mq-height-error', byId('height'));
+    mark(textOk('weight'), 'gozen-g-mq-weight-error', byId('weight'));
+    var em = byId('email'), em2 = byId('email2');
+    mark(!!(em && em.value && em.checkValidity()), 'gozen-g-mq-email-error', em);
+    mark(!!(em && em2 && em2.value && em2.value === em.value), 'gozen-g-mq-email2-error', em2);
+    mark(groupChecked('\u554f\u8a3a_\u65e2\u5f80\u6b74\u30fb\u6cbb\u7642\u4e2d\u306e\u75c5\u6c17'), 'gozen-g-mq-conditions-error', mq.querySelector('input[name="\u554f\u8a3a_\u65e2\u5f80\u6b74\u30fb\u6cbb\u7642\u4e2d\u306e\u75c5\u6c17"]'));
+    mark(groupChecked('\u554f\u8a3a_\u7532\u72b6\u817a\u9ac4\u69d8\u304c\u3093\u30fbMEN2\u306e\u672c\u4eba\u30fb\u5bb6\u65cf\u6b74'), 'gozen-g-mq-mtc-error', mq.querySelector('input[name="\u554f\u8a3a_\u7532\u72b6\u817a\u9ac4\u69d8\u304c\u3093\u30fbMEN2\u306e\u672c\u4eba\u30fb\u5bb6\u65cf\u6b74"]'));
+    mark(groupChecked('\u554f\u8a3a_\u598a\u5a20\u30fb\u6388\u4e73'), 'gozen-g-mq-preg-error', mq.querySelector('input[name="\u554f\u8a3a_\u598a\u5a20\u30fb\u6388\u4e73"]'));
+    var medYes = mq.querySelector('input[name="\u554f\u8a3a_\u670d\u85ac\u306e\u6709\u7121"][value="Yes"]');
+    mark(groupChecked('\u554f\u8a3a_\u670d\u85ac\u306e\u6709\u7121'), 'gozen-g-mq-meds-error', mq.querySelector('input[name="\u554f\u8a3a_\u670d\u85ac\u306e\u6709\u7121"]'));
+    mark(!(medYes && medYes.checked) || textOk('meds-spec'), 'gozen-g-mq-meds-spec-error', byId('meds-spec'));
+    mark(groupChecked('\u554f\u8a3a_\u540c\u610f'), 'gozen-g-mq-consent-error', mq.querySelector('input[name="\u554f\u8a3a_\u540c\u610f"]'));
+    if (firstBad) { firstBad.focus(); }
+    return !firstBad;
+  }
+  function sync() {
+    var diet = !!(menu && menu.value === '\u533b\u7642\u30c0\u30a4\u30a8\u30c3\u30c8');
+    mq.hidden = !diet;
+    inputs.forEach(function (el) { el.disabled = !diet; });
+    ['lastname', 'firstname', 'dob-d', 'dob-m', 'dob-y', 'height', 'weight', 'email', 'email2'].forEach(function (s) {
+      var el = byId(s); if (el) el.required = diet;
+    });
+    ['\u554f\u8a3a_\u6027\u5225', '\u554f\u8a3a_\u7532\u72b6\u817a\u9ac4\u69d8\u304c\u3093\u30fbMEN2\u306e\u672c\u4eba\u30fb\u5bb6\u65cf\u6b74', '\u554f\u8a3a_\u598a\u5a20\u30fb\u6388\u4e73', '\u554f\u8a3a_\u670d\u85ac\u306e\u6709\u7121', '\u554f\u8a3a_\u540c\u610f'].forEach(function (n) {
+      var r = mq.querySelector('input[name="' + n + '"]'); if (r) r.required = diet;
+    });
+  }
+  if (menu) {
+    menu.addEventListener('change', sync);
+    document.querySelectorAll('.apply-link[data-menu]').forEach(function (a) {
+      a.addEventListener('click', function () { setTimeout(sync, 0); });
+    });
+  }
+  var conds = mq.querySelectorAll('input[name="\u554f\u8a3a_\u65e2\u5f80\u6b74\u30fb\u6cbb\u7642\u4e2d\u306e\u75c5\u6c17"]');
+  conds.forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      if (cb.value === 'None of the above' && cb.checked) {
+        conds.forEach(function (o) { if (o !== cb) o.checked = false; });
+      } else if (cb.checked) {
+        conds.forEach(function (o) { if (o.value === 'None of the above') o.checked = false; });
+      }
+    });
+  });
+  sync();
+  document.addEventListener('submit', function (e) {
+    if (e.target !== form || mq.hidden) return;
+    if (!validateMq()) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+})();
+</script>
+</body></html>
