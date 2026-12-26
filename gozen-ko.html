@@ -732,6 +732,11 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
         if (addr) addr.dispatchEvent(new Event('change', { bubbles: true }));
       }).catch(function () {});
   }
+  function normalizeQuery(q) {
+    if (/\s/.test(q)) return q;
+    var n = q.replace(/hotel/gi, ' hotel ').replace(/resort/gi, ' resort ').replace(/\s+/g, ' ').trim();
+    return n || q;
+  }
   nameInput.addEventListener('input', function () {
     var q = nameInput.value.trim();
     if (timer) clearTimeout(timer);
@@ -741,7 +746,7 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
       var url = 'https://photon.komoot.io/api/?limit=8&lang=' + photonLang
         + '&bbox=122.0,20.0,154.0,46.0'
         + '&osm_tag=tourism:hotel&osm_tag=tourism:hostel&osm_tag=tourism:guest_house&osm_tag=tourism:motel&osm_tag=tourism:apartment'
-        + '&q=' + encodeURIComponent(q);
+        + '&q=' + encodeURIComponent(normalizeQuery(q));
       fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }).then(function (data) {
         if (my !== seq) return;
         box.innerHTML = '';
@@ -749,6 +754,7 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
         ((data && data.features) || []).forEach(function (f) {
           var p = (f && f.properties) || {};
           if (!p.name) return;
+          if (p.countrycode && p.countrycode !== 'JP') return;
           var key = p.name + '|' + (p.city || '') + '|' + (p.postcode || '');
           if (seen[key]) return;
           seen[key] = 1;
