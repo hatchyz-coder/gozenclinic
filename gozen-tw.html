@@ -107,6 +107,14 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
 .dv-guide{margin:0 0 14px;padding-left:1.2em}
 .dv-guide li{margin-bottom:6px}
 </style>
+<!-- diet-hs-style -->
+<style>
+.dv-suggest{border:1px solid #dbdbdb;border-radius:8px;background:#fff;margin-top:4px;overflow:hidden}
+.dv-suggest-item{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eee;padding:10px 12px;font:inherit;cursor:pointer}
+.dv-suggest-item:last-child{border-bottom:0}
+.dv-suggest-item:hover,.dv-suggest-item:focus{background:#f5f5f5}
+.dv-hint{margin-top:4px}
+</style>
 </head><body><nav class="lang-switcher" aria-label="Language"><a href="index.html">日本語</a><a href="gozen-en.html">English</a><a href="gozen-zh.html">簡體中文</a><a href="gozen-tw.html" class="current" aria-current="true">繁體中文（台灣）</a><a href="gozen-ko.html">한국어</a></nav><div class="clinic-document gozen" id="gozen"><a class="skip" href="#gozen-main">跳轉到正文</a>
 <header><div class="wrap bar"><a class="brand" href="#gozen-home"><span class="monogram" aria-hidden="true">G</span><span>GOZEN線上診所<small>診療選單</small></span></a>
 
@@ -258,12 +266,18 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
 <div class="apply-field">
 <label for="gozen-g-dv-hotel-name"><span>飯店名稱</span><span class="apply-required">必填</span></label>
 <input id="gozen-g-dv-hotel-name" type="text" name="ホテル名" disabled aria-describedby="gozen-g-dv-hotel-name-error">
+<div id="gozen-g-dv-suggest" class="dv-suggest" hidden></div>
+<p class="mq-sub dv-hint">輸入飯店名稱後從候選中選擇，地址和電話號碼會自動填入。也可以手動輸入。</p>
 <p class="apply-error" id="gozen-g-dv-hotel-name-error" hidden>請輸入飯店名稱。</p>
 </div>
 <div class="apply-field">
 <label for="gozen-g-dv-hotel-addr"><span>飯店地址（包括郵遞區號）</span><span class="apply-required">必填</span></label>
 <textarea id="gozen-g-dv-hotel-addr" name="ホテル住所" disabled aria-describedby="gozen-g-dv-hotel-addr-error"></textarea>
 <p class="apply-error" id="gozen-g-dv-hotel-addr-error" hidden>請輸入飯店地址。</p>
+</div>
+<div class="apply-field">
+<label for="gozen-g-dv-hotel-phone"><span>飯店電話號碼</span><span class="apply-optional">選填</span></label>
+<input id="gozen-g-dv-hotel-phone" type="tel" name="ホテル電話番号" disabled>
 </div>
 <div class="apply-field">
 <span><span>入住日期 / 退房日期</span><span class="apply-required">必填</span></span>
@@ -684,6 +698,57 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
     if (e.target !== form) return;
     if (!validateDv()) { e.preventDefault(); e.stopPropagation(); }
   }, true);
+})();
+</script>
+<!-- diet-hs -->
+<!-- diet-hs-script -->
+<script>
+(function () {
+  var nameInput = document.getElementById('gozen-g-dv-hotel-name');
+  var box = document.getElementById('gozen-g-dv-suggest');
+  var addr = document.getElementById('gozen-g-dv-hotel-addr');
+  var phone = document.getElementById('gozen-g-dv-hotel-phone');
+  if (!nameInput || !box) return;
+  var lang = document.documentElement.lang || 'en';
+  var timer = null, seq = 0;
+  function hide() { box.hidden = true; box.innerHTML = ''; }
+  function fill(item) {
+    var ex = item.extratags || {};
+    nameInput.value = ex.name || (item.display_name || '').split(',')[0];
+    if (addr) addr.value = item.display_name || '';
+    var ph = ex.phone || ex['contact:phone'] || '';
+    if (phone && ph) phone.value = ph;
+    hide();
+    nameInput.dispatchEvent(new Event('change', { bubbles: true }));
+    if (addr) addr.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  nameInput.addEventListener('input', function () {
+    var q = nameInput.value.trim();
+    if (timer) clearTimeout(timer);
+    if (q.length < 3) { hide(); return; }
+    timer = setTimeout(function () {
+      var my = ++seq;
+      var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=6&dedupe=1&countrycodes=jp&accept-language=' + encodeURIComponent(lang) + '&q=' + encodeURIComponent(q);
+      fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }).then(function (items) {
+        if (my !== seq) return;
+        box.innerHTML = '';
+        (items || []).forEach(function (it) {
+          if (!it.display_name) return;
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dv-suggest-item';
+          b.textContent = it.display_name;
+          b.addEventListener('click', function () { fill(it); });
+          box.appendChild(b);
+        });
+        box.hidden = box.children.length === 0;
+      }).catch(function () { hide(); });
+    }, 450);
+  });
+  document.addEventListener('click', function (e) {
+    if (!box.contains(e.target) && e.target !== nameInput) hide();
+  });
+  nameInput.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
 })();
 </script>
 </body></html>
