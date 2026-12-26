@@ -709,18 +709,28 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
   var addr = document.getElementById('gozen-g-dv-hotel-addr');
   var phone = document.getElementById('gozen-g-dv-hotel-phone');
   if (!nameInput || !box) return;
-  var lang = document.documentElement.lang || 'en';
+  var docLang = document.documentElement.lang || 'en';
+  var photonLang = docLang.indexOf('en') === 0 ? 'en' : 'default';
   var timer = null, seq = 0;
   function hide() { box.hidden = true; box.innerHTML = ''; }
-  function fill(item) {
-    var ex = item.extratags || {};
-    nameInput.value = ex.name || (item.display_name || '').split(',')[0];
-    if (addr) addr.value = item.display_name || '';
-    var ph = ex.phone || ex['contact:phone'] || '';
-    if (phone && ph) phone.value = ph;
+  function fill(p) {
+    nameInput.value = p.name || '';
+    var parts = [p.postcode, p.state, p.city, p.district, p.street, p.housenumber].filter(Boolean);
+    if (addr && parts.length) addr.value = parts.join(' ');
     hide();
     nameInput.dispatchEvent(new Event('change', { bubbles: true }));
-    if (addr) addr.dispatchEvent(new Event('change', { bubbles: true }));
+    var letter = { node: 'N', way: 'W', relation: 'R' }[p.osm_type];
+    if (!letter || !p.osm_id) return;
+    fetch('https://nominatim.openstreetmap.org/lookup?format=jsonv2&extratags=1&osm_ids=' + letter + p.osm_id, { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); }).then(function (items) {
+        if (!items || !items.length) return;
+        var it = items[0], ex = it.extratags || {};
+        if (ex.name) nameInput.value = ex.name;
+        if (it.display_name && addr) addr.value = it.display_name;
+        var ph = ex.phone || ex['contact:phone'] || '';
+        if (phone && ph) phone.value = ph;
+        if (addr) addr.dispatchEvent(new Event('change', { bubbles: true }));
+      }).catch(function () {});
   }
   nameInput.addEventListener('input', function () {
     var q = nameInput.value.trim();
@@ -728,17 +738,26 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
     if (q.length < 3) { hide(); return; }
     timer = setTimeout(function () {
       var my = ++seq;
-      var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=6&dedupe=1&countrycodes=jp&accept-language=' + encodeURIComponent(lang) + '&q=' + encodeURIComponent(q);
-      fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }).then(function (items) {
+      var url = 'https://photon.komoot.io/api/?limit=8&lang=' + photonLang
+        + '&bbox=122.0,20.0,154.0,46.0'
+        + '&osm_tag=tourism:hotel&osm_tag=tourism:hostel&osm_tag=tourism:guest_house&osm_tag=tourism:motel&osm_tag=tourism:apartment'
+        + '&q=' + encodeURIComponent(q);
+      fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }).then(function (data) {
         if (my !== seq) return;
         box.innerHTML = '';
-        (items || []).forEach(function (it) {
-          if (!it.display_name) return;
+        var seen = {};
+        ((data && data.features) || []).forEach(function (f) {
+          var p = (f && f.properties) || {};
+          if (!p.name) return;
+          var key = p.name + '|' + (p.city || '') + '|' + (p.postcode || '');
+          if (seen[key]) return;
+          seen[key] = 1;
+          var parts = [p.postcode, p.state, p.city, p.street, p.housenumber].filter(Boolean);
           var b = document.createElement('button');
           b.type = 'button';
           b.className = 'dv-suggest-item';
-          b.textContent = it.display_name;
-          b.addEventListener('click', function () { fill(it); });
+          b.textContent = parts.length ? p.name + ' — ' + parts.join(' ') : p.name;
+          b.addEventListener('click', function () { fill(p); });
           box.appendChild(b);
         });
         box.hidden = box.children.length === 0;
