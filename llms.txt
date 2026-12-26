@@ -1,0 +1,20 @@
+# GOZENオンラインクリニック（GOZEN Online Clinic）
+
+> 札幌・北7条ごうだ整形外科のオンラインクリニック。医療ダイエット（GLP-1）のオンライン診療、AGAマイクログラフト施術、幹細胞培養上清液の点鼻治療を行います。
+
+## 基本情報
+- 名称: GOZENオンラインクリニック
+- 院長: 合田猛俊
+- 拠点: 北7条ごうだ整形外科（札幌）
+
+## 主な診療
+- 医療ダイエット（GLP-1）オンライン診療: ゼップバウンド 15,800〜69,800円／ウゴービ 14,800〜49,800円（いずれも4週間あたり、送料1,700円/回）
+- AGAマイクログラフト施術: 330,000円（税込）
+- 幹細胞培養上清液の点鼻治療: 点鼻セット 14,800円（税込）
+
+## ページ
+- 日本語: https://gozenclinic.com/
+- English: https://gozenclinic.com/gozen-en.html
+- 簡體中文: https://gozenclinic.com/gozen-zh.html
+- 한국어: https://gozenclinic.com/gozen-ko.html
+- 繁體中文（台灣）: https://gozenclinic.com/gozen-tw.html
