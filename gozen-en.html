@@ -107,6 +107,14 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
 .dv-guide{margin:0 0 14px;padding-left:1.2em}
 .dv-guide li{margin-bottom:6px}
 </style>
+<!-- diet-hs-style -->
+<style>
+.dv-suggest{border:1px solid #dbdbdb;border-radius:8px;background:#fff;margin-top:4px;overflow:hidden}
+.dv-suggest-item{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eee;padding:10px 12px;font:inherit;cursor:pointer}
+.dv-suggest-item:last-child{border-bottom:0}
+.dv-suggest-item:hover,.dv-suggest-item:focus{background:#f5f5f5}
+.dv-hint{margin-top:4px}
+</style>
 </head><body><nav class="lang-switcher" aria-label="Language"><a href="index.html">日本語</a><a href="gozen-en.html" class="current" aria-current="true">English</a><a href="gozen-zh.html">簡體中文</a><a href="gozen-tw.html">繁體中文（台灣）</a><a href="gozen-ko.html">한국어</a></nav><div class="clinic-document gozen" id="gozen"><a class="skip" href="#gozen-main">Skip to main content</a>
 <header><div class="wrap bar"><a class="brand" href="#gozen-home"><span class="monogram" aria-hidden="true">G</span><span>GOZEN Online Clinic<small>Treatment Menu</small></span></a>
 
@@ -258,12 +266,18 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
 <div class="apply-field">
 <label for="gozen-g-dv-hotel-name"><span>Hotel name</span><span class="apply-required">Required</span></label>
 <input id="gozen-g-dv-hotel-name" type="text" name="ホテル名" disabled aria-describedby="gozen-g-dv-hotel-name-error">
+<div id="gozen-g-dv-suggest" class="dv-suggest" hidden></div>
+<p class="mq-sub dv-hint">Start typing the hotel name and choose from the suggestions — the address and phone number will be filled in automatically. You can also enter them yourself.</p>
 <p class="apply-error" id="gozen-g-dv-hotel-name-error" hidden>Please enter the hotel name.</p>
 </div>
 <div class="apply-field">
 <label for="gozen-g-dv-hotel-addr"><span>Hotel address (including postal code)</span><span class="apply-required">Required</span></label>
 <textarea id="gozen-g-dv-hotel-addr" name="ホテル住所" disabled aria-describedby="gozen-g-dv-hotel-addr-error"></textarea>
 <p class="apply-error" id="gozen-g-dv-hotel-addr-error" hidden>Please enter the hotel address.</p>
+</div>
+<div class="apply-field">
+<label for="gozen-g-dv-hotel-phone"><span>Hotel phone number</span><span class="apply-optional">Optional</span></label>
+<input id="gozen-g-dv-hotel-phone" type="tel" name="ホテル電話番号" disabled>
 </div>
 <div class="apply-field">
 <span><span>Check-in date / Check-out date</span><span class="apply-required">Required</span></span>
@@ -684,6 +698,57 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
     if (e.target !== form) return;
     if (!validateDv()) { e.preventDefault(); e.stopPropagation(); }
   }, true);
+})();
+</script>
+<!-- diet-hs -->
+<!-- diet-hs-script -->
+<script>
+(function () {
+  var nameInput = document.getElementById('gozen-g-dv-hotel-name');
+  var box = document.getElementById('gozen-g-dv-suggest');
+  var addr = document.getElementById('gozen-g-dv-hotel-addr');
+  var phone = document.getElementById('gozen-g-dv-hotel-phone');
+  if (!nameInput || !box) return;
+  var lang = document.documentElement.lang || 'en';
+  var timer = null, seq = 0;
+  function hide() { box.hidden = true; box.innerHTML = ''; }
+  function fill(item) {
+    var ex = item.extratags || {};
+    nameInput.value = ex.name || (item.display_name || '').split(',')[0];
+    if (addr) addr.value = item.display_name || '';
+    var ph = ex.phone || ex['contact:phone'] || '';
+    if (phone && ph) phone.value = ph;
+    hide();
+    nameInput.dispatchEvent(new Event('change', { bubbles: true }));
+    if (addr) addr.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  nameInput.addEventListener('input', function () {
+    var q = nameInput.value.trim();
+    if (timer) clearTimeout(timer);
+    if (q.length < 3) { hide(); return; }
+    timer = setTimeout(function () {
+      var my = ++seq;
+      var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=6&dedupe=1&countrycodes=jp&accept-language=' + encodeURIComponent(lang) + '&q=' + encodeURIComponent(q);
+      fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) { return r.json(); }).then(function (items) {
+        if (my !== seq) return;
+        box.innerHTML = '';
+        (items || []).forEach(function (it) {
+          if (!it.display_name) return;
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dv-suggest-item';
+          b.textContent = it.display_name;
+          b.addEventListener('click', function () { fill(it); });
+          box.appendChild(b);
+        });
+        box.hidden = box.children.length === 0;
+      }).catch(function () { hide(); });
+    }, 450);
+  });
+  document.addEventListener('click', function (e) {
+    if (!box.contains(e.target) && e.target !== nameInput) hide();
+  });
+  nameInput.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
 })();
 </script>
 </body></html>
